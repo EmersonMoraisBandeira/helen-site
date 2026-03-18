@@ -1,38 +1,153 @@
-body{
-  margin:0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(180deg,#ffe4ec,#fff7f0);
-  color:#333;
+:root {
+  --bg-main: #f3efe7;
+  --bg-soft: #e8ded0;
+  --surface: #ffffff;
+  --ink: #1f2933;
+  --muted: #5f6b76;
+  --accent: #0b6e69;
+  --accent-soft: #89b8aa;
+  --line: #d4c8b8;
 }
-.container{
-  max-width:900px;
-  margin:auto;
-  padding:40px 20px;
+
+* {
+  box-sizing: border-box;
 }
-header{
-  text-align:center;
-  margin-bottom:40px;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(137, 184, 170, 0.25), transparent 40%),
+    radial-gradient(circle at 80% 10%, rgba(232, 222, 208, 0.8), transparent 35%),
+    linear-gradient(160deg, var(--bg-main), #f8f5ef);
+  display: grid;
+  place-items: center;
 }
-h1{
-  color:#d63384;
+
+.page {
+  width: min(900px, 92%);
+  padding: 56px 0 40px;
+  position: relative;
 }
-.card{
-  background:white;
-  border-radius:20px;
-  padding:25px;
-  margin-bottom:25px;
-  box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+.background-shape {
+  position: absolute;
+  border-radius: 999px;
+  z-index: 0;
+  filter: blur(1px);
 }
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:15px;
-  margin-bottom:25px;
+
+.shape-one {
+  width: 180px;
+  height: 180px;
+  background: linear-gradient(145deg, rgba(11, 110, 105, 0.28), rgba(11, 110, 105, 0.06));
+  top: 12px;
+  left: -40px;
 }
-.item{
-  background:white;
-  padding:20px;
-  border-radius:16px;
-  text-align:center;
-  box-shadow:0 8px 18px rgba(0,0,0,.06);
+
+.shape-two {
+  width: 260px;
+  height: 90px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(137, 184, 170, 0.18));
+  right: -36px;
+  bottom: 26px;
+}
+
+.hero-card,
+.spotify-card {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(130deg, var(--surface), #fdfbf8);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(30, 49, 63, 0.08);
+}
+
+.hero-card {
+  padding: 44px 42px;
+  animation: rise 0.8s ease-out both;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  line-height: 1.04;
+  font-weight: 700;
+}
+
+.message {
+  margin: 20px 0 0;
+  font-size: 1.04rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.signature {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.spotify-card {
+  margin-top: 24px;
+  padding: 28px;
+  animation: rise 0.8s 0.14s ease-out both;
+}
+
+h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.75rem;
+  color: #24343f;
+}
+
+.spotify-card p {
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
+
+iframe {
+  border-radius: 14px;
+  border: none;
+  background: #fff;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    width: min(940px, 94%);
+    padding: 30px 0 26px;
+  }
+
+  .hero-card {
+    padding: 30px 22px;
+  }
+
+  .spotify-card {
+    padding: 22px;
+  }
 }
