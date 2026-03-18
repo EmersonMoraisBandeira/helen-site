@@ -4,17 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Feliz Aniversário Helen Catarina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Floating decorative elements -->
+  <div class="floating-hearts" aria-hidden="true">
+    <span class="heart" style="--i:0">💖</span>
+    <span class="heart" style="--i:1">🌸</span>
+    <span class="heart" style="--i:2">✨</span>
+    <span class="heart" style="--i:3">💕</span>
+    <span class="heart" style="--i:4">🌷</span>
+    <span class="heart" style="--i:5">💗</span>
+    <span class="heart" style="--i:6">🦋</span>
+    <span class="heart" style="--i:7">🌺</span>
+    <span class="heart" style="--i:8">💫</span>
+    <span class="heart" style="--i:9">🌼</span>
+    <span class="heart" style="--i:10">💝</span>
+    <span class="heart" style="--i:11">🎀</span>
+  </div>
+
   <div class="container">
-    <header>
-      <h1>Feliz Aniversário, Helen Catarina</h1>
-      <p>Uma pequena homenagem para alguém especial 🌸</p>
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-badge">🎂</div>
+      <h1 class="title-main">Feliz Aniversário</h1>
+      <h2 class="title-name">Helen Catarina</h2>
+      <p class="subtitle">Uma pequena homenagem para alguém especial 🌸</p>
+      <div class="hero-divider">
+        <span>✦</span>
+      </div>
     </header>
 
-    <section class="card">
-      <h2>💖 Uma mensagem para você</h2>
+    <!-- Message Card -->
+    <section class="card card-message fade-in">
+      <div class="card-icon">💖</div>
+      <h2>Uma mensagem para você</h2>
       <p>
         Hoje é o seu dia, e eu desejo que sua vida seja cheia de paz, felicidade,
         conquistas e muitos momentos bonitos. Que seus sonhos na veterinária cresçam
@@ -22,18 +51,49 @@
       </p>
     </section>
 
-    <section class="grid">
-      <div class="item">🐱 Amor por gatos</div>
-      <div class="item">🐎 Paixão por cavalos</div>
-      <div class="item">🩺 Futuro na veterinária</div>
+    <!-- Interests Grid -->
+    <section class="grid fade-in">
+      <div class="item">
+        <div class="item-emoji">🐱</div>
+        <div class="item-label">Amor por gatos</div>
+      </div>
+      <div class="item">
+        <div class="item-emoji">🐎</div>
+        <div class="item-label">Paixão por cavalos</div>
+      </div>
+      <div class="item">
+        <div class="item-emoji">🩺</div>
+        <div class="item-label">Futuro na veterinária</div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>✨ Feliz novo ciclo</h2>
+    <!-- Final Wish Card -->
+    <section class="card card-wish fade-in">
+      <div class="card-icon">✨</div>
+      <h2>Feliz novo ciclo</h2>
       <p>
         Que esse novo ano seja leve, bonito e cheio de motivos para sorrir.
       </p>
     </section>
+
+    <!-- Footer -->
+    <footer class="footer fade-in">
+      <p>Feito com <span class="pulse-heart">❤️</span> especialmente para você</p>
+    </footer>
+
   </div>
+
+  <script>
+    // Scroll fade-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
